@@ -1,0 +1,89 @@
+.headerBox {
+  margin-top: 5rem;
+  margin-bottom: 3rem;
+}
+
+.pageTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--text-primary);
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+}
+
+.pageSubtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+.blogsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 720px;
+}
+
+.blogCard {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.blogCard:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.platformBadge {
+  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+}
+
+.meta {
+  font-size: 0.825rem;
+  color: var(--text-muted);
+}
+
+.blogTitle {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  color: var(--text-primary);
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.linkIcon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.blogCard:hover .linkIcon {
+  color: var(--text-primary);
+}
+
+.blogSubtitle {
+  font-size: 0.975rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}

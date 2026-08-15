@@ -1,0 +1,142 @@
+.heatmapSection {
+  padding: 2.5rem 0;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.handle {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.heatmapContainer {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.scrollContainer {
+  overflow-x: auto;
+  margin-bottom: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-active) transparent;
+}
+
+.scrollContainer::-webkit-scrollbar {
+  height: 4px;
+}
+
+.scrollContainer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollContainer::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: var(--radius-full);
+}
+
+.scrollContainer::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+.scrollInner {
+  min-width: max-content;
+  padding-bottom: 0.5rem;
+}
+
+.monthsRow {
+  position: relative;
+  height: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.monthLabel {
+  position: absolute;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.gridWrapper {
+  position: relative;
+  display: flex;
+  gap: 3px;
+}
+
+.weekCol {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background-color: #161b22;
+}
+
+[data-theme="light"] .cell {
+  background-color: #ebedf0;
+}
+
+/* Green Contribution Levels */
+.level0 { background-color: #161b22; }
+.level1 { background-color: #0e4429; }
+.level2 { background-color: #006d32; }
+.level3 { background-color: #26a641; }
+.level4 { background-color: #39d353; }
+
+[data-theme="light"] .level0 { background-color: #ebedf0; }
+[data-theme="light"] .level1 { background-color: #9be9a8; }
+[data-theme="light"] .level2 { background-color: #40c463; }
+[data-theme="light"] .level3 { background-color: #30a14e; }
+[data-theme="light"] .level4 { background-color: #216e39; }
+
+/* Mascot Icon Overlay on active cell */
+.mascotCellOverlay {
+  position: absolute;
+  right: 48px;
+  bottom: 8px;
+  width: 18px;
+  height: 18px;
+  border: 1px dashed var(--border-hover);
+  border-radius: 3px;
+  background: var(--bg-tertiary);
+  pointer-events: none;
+}
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legendCell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}

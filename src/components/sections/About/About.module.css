@@ -1,0 +1,93 @@
+.about {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.sectionHeader {
+  margin-bottom: var(--space-6);
+}
+
+.sectionTag {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-production);
+  margin-bottom: var(--space-2);
+  display: block;
+}
+
+.sectionTitle {
+  font-size: clamp(1.875rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.bioText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.bioText strong {
+  color: var(--text-primary);
+}
+
+.focusGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.focusCard {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  transition: transform var(--duration-fast), border-color var(--duration-fast);
+}
+
+.focusCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+}
+
+.focusIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: hsla(280, 75%, 60%, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-3);
+  color: var(--color-production);
+}
+
+.focusTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.focusDesc {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}

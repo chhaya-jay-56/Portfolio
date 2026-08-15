@@ -1,0 +1,49 @@
+.connectSection {
+  padding: 2.5rem 0;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.socialRow {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.socialItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: var(--font-serif);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.socialItem:hover {
+  color: var(--text-secondary);
+  transform: translateY(-1px);
+}
+
+.iconPlaceholder {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  border: 1px dashed var(--border-hover);
+  background: var(--bg-tertiary);
+  display: inline-block;
+}
