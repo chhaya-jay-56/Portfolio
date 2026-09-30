@@ -25,7 +25,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Jay Chhaya — Backend Systems & AI Architect",
   description:
-    "18-year-old systems architect building production-grade infrastructure, distributed task queues, and AI voice studios.",
+    "19-year-old systems architect building production-grade infrastructure, distributed task queues, and AI voice studios.",
   openGraph: {
     title: "Jay Chhaya — Backend Systems & AI Architect",
     description: "Systems architect building production-grade infrastructure.",
