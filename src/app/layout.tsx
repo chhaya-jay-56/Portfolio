@@ -5,6 +5,8 @@ import { AudioProvider } from "@/context/AudioContext";
 import { Navbar } from "@/components/layout/Navbar/Navbar";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { ScrollToTop } from "@/components/common/ScrollToTop/ScrollToTop";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -54,6 +56,8 @@ export default function RootLayout({
             <ScrollToTop />
           </AudioProvider>
         </ThemeProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
