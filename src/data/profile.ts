@@ -3,7 +3,7 @@ export const profile = {
   tagline: "Backend Systems & AI Architect",
   age: 18,
   location: "Rajkot, Gujarat",
-  education: "Computer Engineering — GTU",
+  education: "Computer Engineering, GTU",
   philosophy: "Design the system first. Code is just the translation.",
   currentProject: "Tarang",
   bio: [

@@ -57,11 +57,29 @@
   overflow: hidden;
 }
 
+.emblemCircle {
+  background: #0a0a0c;
+  padding: 2px;
+}
+
+[data-theme="light"] .emblemCircle {
+  background: #ffffff;
+}
+
 .logoImage {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
+}
+
+.emblemImage {
+  object-fit: contain;
+  border-radius: 0;
+}
+
+:global([data-theme="light"]) .emblemImage {
+  filter: invert(1);
 }
 
 .logoFallback {
@@ -100,10 +118,44 @@
   line-height: 1.2;
 }
 
+.companyLink {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-active);
+  transition: text-decoration-color var(--duration-fast) var(--ease-smooth);
+}
+
+.companyLink:hover {
+  text-decoration-color: var(--text-primary);
+}
+
 .role {
   font-size: 0.95rem;
   color: var(--text-secondary);
   font-family: var(--font-sans);
+}
+
+.highlightTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 0.18rem 0.6rem;
+}
+
+.highlightDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-production);
+  flex-shrink: 0;
 }
 
 .itemRight {
@@ -112,6 +164,14 @@
   align-items: flex-end;
   text-align: right;
   gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.dateLocation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
 }
 
 .period {
@@ -155,11 +215,17 @@
   overflow: hidden;
 }
 
+.detailsInner {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
 .description {
   font-size: 0.9rem;
   color: var(--text-secondary);
-  line-height: 1.6;
-  margin: 1.25rem 0 0.75rem 4rem;
+  line-height: 1.65;
+  margin: 0 0 0.9rem 0;
   font-family: var(--font-sans);
 }
 
@@ -167,8 +233,34 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-left: 4rem;
-  margin-top: 0.5rem;
+  margin: 0;
+}
+
+.caseStudyRow {
+  margin-top: 1rem;
+}
+
+.caseStudyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-hover);
+  transition: border-color var(--duration-fast) var(--ease-smooth),
+              background var(--duration-fast) var(--ease-smooth),
+              transform var(--duration-fast) var(--ease-smooth);
+}
+
+.caseStudyLink:hover {
+  border-color: var(--border-active);
+  background: var(--accent-glow);
+  transform: translateY(-1px);
 }
 
 .skillBadge {
@@ -182,25 +274,60 @@
 }
 
 @media (max-width: 640px) {
+  .experienceCard {
+    padding: 1.15rem;
+  }
   .itemRow {
     flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+  .itemLeft {
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 0.9rem;
+    width: 100%;
+  }
+  .logoCirclePlaceholder {
+    width: 42px;
+    height: 42px;
+  }
+  .companyName {
+    font-size: 1.2rem;
+  }
+  .role {
+    font-size: 0.87rem;
   }
   .itemRight {
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     text-align: left;
-    margin-left: 4rem;
+    width: 100%;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border-subtle);
+  }
+  .dateLocation {
+    align-items: flex-start;
+    min-width: 0;
+    gap: 0.15rem;
   }
   .period {
-    margin-left: 0;
+    font-size: 0.92rem;
   }
-  .description {
-    margin-left: 0;
-    margin-top: 0.75rem;
+  .location {
+    font-size: 0.78rem;
+    white-space: normal;
   }
-  .skillsList {
-    margin-left: 0;
-    margin-top: 0.5rem;
+  .expandBtn {
+    margin-top: 0;
+    padding: 0.3rem 0.6rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+  }
+  .detailsInner {
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
   }
 }

@@ -153,7 +153,7 @@ export const projects: Project[] = [
     phaseOrder: 2,
     accentColor: "var(--color-diploma)",
     description:
-      "A Pygame-based gift-Protecting game with sprite animations, scoring, and — the kicker — a database connection in 3rd semester of diploma. Most students were still writing hello world.",
+      "A Pygame-based gift-Protecting game with sprite animations, scoring, and (the kicker) a database connection in 3rd semester of diploma. Most students were still writing hello world.",
     techStack: ["Python", "Pygame", "OracleDB"],
     learnings: [
       "Game loop architecture",
@@ -179,7 +179,7 @@ export const projects: Project[] = [
     phaseOrder: 1,
     accentColor: "var(--color-diploma)",
     description:
-      "My very first project — a simple networking utility that sparked the obsession with building things. The origin of everything that followed.",
+      "My very first project: a simple networking utility that sparked the obsession with building things. The origin of everything that followed.",
     techStack: ["Java - Android Studio"],
     learnings: ["First real project", "Understanding networking basics", "Git fundamentals"],
     xpGained: 200,

@@ -1,0 +1,399 @@
+.section {
+  padding: 3rem 0;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: var(--text-primary);
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+}
+
+.lead {
+  max-width: 660px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filterPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.filterPill:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.filterPillActive {
+  background: var(--bg-tertiary);
+  border-color: var(--border-active);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.pillDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.topologyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+/* Constellation Canvas */
+.canvasWrap {
+  position: relative;
+  background-color: var(--bg-gutter);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.035), transparent 68%),
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+[data-theme="light"] .canvasWrap {
+  background-color: #f3f4f6;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.03), transparent 68%),
+    radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.orbitRing {
+  fill: none;
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+}
+
+.orbitRingDashed {
+  fill: none;
+  stroke: var(--border-hover);
+  stroke-width: 1;
+  stroke-dasharray: 4 7;
+  opacity: 0.6;
+}
+
+.hubAura {
+  transition: fill 0.4s ease;
+  pointer-events: none;
+}
+
+.edgeGroup {
+  transition: opacity 0.28s ease;
+}
+
+.hubLink {
+  cursor: pointer;
+}
+
+.hubOuterRing {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-dasharray: 5 6;
+  stroke-opacity: 0.65;
+  transform-origin: 500px 340px;
+  animation: slowSpin 38s linear infinite;
+}
+
+.hubBase {
+  fill: #0a0a0c;
+  stroke: var(--border-hover);
+  stroke-width: 1.5;
+  transition: stroke 0.25s ease, transform 0.25s ease;
+}
+
+[data-theme="light"] .hubBase {
+  fill: #ffffff;
+}
+
+.hubLink:hover .hubBase {
+  stroke: var(--text-primary);
+}
+
+.hubEmblem {
+  pointer-events: none;
+}
+
+[data-theme="light"] .hubEmblem {
+  filter: invert(1);
+}
+
+.hubCaption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--text-muted);
+  letter-spacing: 0.06em;
+  transition: fill 0.2s ease;
+}
+
+.hubLink:hover .hubCaption {
+  fill: var(--text-primary);
+}
+
+.nodeGroup {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.25s ease;
+}
+
+.nodeGroup:focus-visible circle {
+  stroke: var(--text-primary);
+  stroke-width: 2.5;
+}
+
+.activeHalo {
+  transform-origin: center;
+  animation: pulseRing 2.4s ease-out infinite;
+}
+
+.nodeLabel {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  fill: var(--text-secondary);
+  letter-spacing: 0.01em;
+  transition: fill 0.2s ease;
+}
+
+.nodeLabelActive {
+  fill: var(--text-primary);
+}
+
+@keyframes slowSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    stroke-opacity: 0.7;
+  }
+  50% {
+    stroke-opacity: 0.22;
+  }
+  100% {
+    stroke-opacity: 0.7;
+  }
+}
+
+/* Inspector Panel */
+.inspector {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.25rem;
+}
+
+.inspectorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.inspectorStep {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.navBtns {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.stepBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.stepBtn:hover {
+  border-color: var(--border-active);
+  color: var(--text-primary);
+}
+
+.inspectorBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.layerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.layerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.nodeTitle {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.nodeRole {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: -0.45rem;
+}
+
+.nodeSummary {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.respList {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.respList li::marker {
+  color: var(--text-muted);
+}
+
+.stackRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+
+.stackChip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  color: var(--badge-text);
+}
+
+/* Quick Selector Strip */
+.nodeStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.nodeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.nodeChip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.nodeChipActive {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+@media (max-width: 960px) {
+  .topologyGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hubOuterRing,
+  .activeHalo,
+  .pulseDot {
+    animation: none !important;
+    display: none;
+  }
+}

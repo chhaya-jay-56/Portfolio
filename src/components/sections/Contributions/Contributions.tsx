@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import styles from "./Contributions.module.css";
 
 export function Contributions() {
@@ -24,7 +25,8 @@ export function Contributions() {
           </p>
 
           <p>
-            Most recently, I&apos;ve been architecting <a href="https://trytarang.app" target="_blank" rel="noopener noreferrer" style={{ fontStyle: "normal", textDecoration: "none", color: "var(--text-primary)", fontWeight: 500 }}>Tarang</a>, a production-level AI Voice Studio. I engineered its entire distributed workflow using FastAPI, Next.js, Celery, and Redis, integrating serverless GPU management and Cloudflare R2 storage to process voice cloning at scale.
+            Most recently, I&apos;ve been architecting <a href="https://trytarang.app" target="_blank" rel="noopener noreferrer" style={{ fontStyle: "normal", textDecoration: "none", color: "var(--text-primary)", fontWeight: 500 }}>Tarang</a>, a production-level AI Voice Studio. I engineered its entire distributed workflow using FastAPI, Next.js, Celery, and Redis, integrating serverless GPU management and Cloudflare R2 storage to process voice cloning at scale.{" "}
+            <Link href="/tarang" style={{ color: "var(--text-primary)", textDecoration: "underline", textUnderlineOffset: "3px", textDecorationColor: "var(--border-active)", fontWeight: 500 }}>Read the case study →</Link>
           </p>
         </div>
 

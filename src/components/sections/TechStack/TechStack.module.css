@@ -35,8 +35,8 @@
 .marqueeGroup {
   display: flex;
   align-items: center;
-  gap: 3.5rem;
-  padding-right: 3.5rem;
+  gap: 1.35rem;
+  padding-right: 1.35rem;
   animation: scrollMarquee 30s linear infinite;
 }
 
@@ -48,8 +48,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
-  min-width: 80px;
+  gap: 0.55rem;
+  min-width: 64px;
   cursor: pointer;
 }
 

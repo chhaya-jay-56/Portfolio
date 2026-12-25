@@ -5,7 +5,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { projects, Project, ProjectTier, TIER_LABELS, TIER_ICONS } from "@/data/projects";
 import { GithubIcon, LinkedinIcon } from "@/components/common/Icons/Icons";
 import styles from "./projects.module.css";
-import { ExternalLink, X, Trophy } from "lucide-react";
+import Link from "next/link";
+import { ExternalLink, X, Trophy, ArrowUpRight } from "lucide-react";
 
 export default function ProjectsPage() {
   const [activeTier, setActiveTier] = useState<string>("all");
@@ -297,12 +298,21 @@ export default function ProjectsPage() {
               </div>
 
               <div className={styles.modalFooter}>
+                {selectedProject.slug === "tarang" && (
+                  <Link href="/tarang" className={styles.modalPrimaryBtn}>
+                    Explore Case Study <ArrowUpRight size={14} />
+                  </Link>
+                )}
                 {selectedProject.liveUrl && (
                   <a
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={styles.modalPrimaryBtn}
+                    className={
+                      selectedProject.slug === "tarang"
+                        ? styles.modalSecondaryBtn
+                        : styles.modalPrimaryBtn
+                    }
                   >
                     View Live Project <ExternalLink size={14} />
                   </a>

@@ -27,44 +27,22 @@
   padding: 1.25rem;
 }
 
-.scrollContainer {
-  overflow-x: auto;
-  margin-bottom: 0.5rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-active) transparent;
-}
-
-.scrollContainer::-webkit-scrollbar {
-  height: 4px;
-}
-
-.scrollContainer::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.scrollContainer::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
-  border-radius: var(--radius-full);
-}
-
-.scrollContainer::-webkit-scrollbar-thumb:hover {
-  background: var(--border-hover);
-}
-
-.scrollInner {
-  min-width: max-content;
-  padding-bottom: 0.5rem;
+.gridArea {
+  width: 100%;
+  overflow: hidden;
+  padding-bottom: 0.25rem;
 }
 
 .monthsRow {
   position: relative;
-  height: 1.25rem;
+  height: 1.15rem;
   margin-bottom: 0.25rem;
+  width: 100%;
 }
 
 .monthLabel {
   position: absolute;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
   font-family: var(--font-mono);
   white-space: nowrap;
@@ -72,19 +50,21 @@
 
 .gridWrapper {
   position: relative;
-  display: flex;
-  gap: 3px;
+  display: grid;
+  gap: 2px;
+  width: 100%;
 }
 
 .weekCol {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
+  min-width: 0;
 }
 
 .cell {
-  width: 10px;
-  height: 10px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   border-radius: 2px;
   background-color: #161b22;
 }
@@ -123,10 +103,25 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 1rem;
-  font-size: 0.78rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
   font-family: var(--font-mono);
+}
+
+@media (max-width: 640px) {
+  .heatmapContainer {
+    padding: 0.85rem;
+  }
+  .gridWrapper,
+  .weekCol {
+    gap: 1.5px;
+  }
+  .monthLabel {
+    font-size: 0.55rem;
+  }
 }
 
 .legend {

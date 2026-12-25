@@ -1,48 +1,42 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import styles from "./GitHubHeatmap.module.css";
 
-export function GitHubHeatmap() {
-  const fallbackGrid = useMemo(() => {
-    const weeks = 48;
-    const days = 7;
-    const result = [];
-    let seed = 1337;
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-    const pseudoRandom = () => {
+function createFallbackGrid(): number[][] {
+  const weeks = 52;
+  const days = 7;
+  const result: number[][] = [];
+  let seed = 1337;
+
+  for (let w = 0; w < weeks; w++) {
+    const weekDays: number[] = [];
+    for (let d = 0; d < days; d++) {
       seed = (seed * 9301 + 49297) % 233280;
-      return seed / 233280;
-    };
-
-    for (let w = 0; w < weeks; w++) {
-      const weekDays = [];
-      for (let d = 0; d < days; d++) {
-        const val = pseudoRandom();
-        let level = 0;
-        if (val > 0.84) level = 4;
-        else if (val > 0.68) level = 3;
-        else if (val > 0.50) level = 2;
-        else if (val > 0.32) level = 1;
-
-        weekDays.push(level);
-      }
-      result.push(weekDays);
+      const val = seed / 233280;
+      let level = 0;
+      if (val > 0.84) level = 4;
+      else if (val > 0.68) level = 3;
+      else if (val > 0.50) level = 2;
+      else if (val > 0.32) level = 1;
+      weekDays.push(level);
     }
-    return result;
-  }, []);
+    result.push(weekDays);
+  }
+  return result;
+}
 
-  const fallbackLabels = useMemo(() => {
-    const labels = [];
-    const monthNames = ["Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"];
-    for (let i = 0; i < 12; i++) {
-      labels.push({ label: monthNames[i], index: i * 4 });
-    }
-    return labels;
-  }, []);
+const FALLBACK_GRID = createFallbackGrid();
+const FALLBACK_LABELS = MONTH_NAMES.map((label, i) => ({
+  label,
+  index: Math.round(i * (52 / 12)),
+}));
 
-  const [gridData, setGridData] = useState<number[][]>(fallbackGrid);
-  const [monthLabels, setMonthLabels] = useState<{ label: string; index: number }[]>(fallbackLabels);
+export function GitHubHeatmap() {
+  const [gridData, setGridData] = useState<number[][]>(FALLBACK_GRID);
+  const [monthLabels, setMonthLabels] = useState<{ label: string; index: number }[]>(FALLBACK_LABELS);
   const [totalCount, setTotalCount] = useState<number>(417);
 
   useEffect(() => {
@@ -53,7 +47,7 @@ export function GitHubHeatmap() {
       .then(([d5, d6]) => {
         if (d5 && d5.contributions && d6 && d6.contributions) {
           const todayStr = new Date().toISOString().split("T")[0];
-          const idx = d6.contributions.findIndex((d: any) => d.date === todayStr);
+          const idx = d6.contributions.findIndex((d: { date: string; count: number; level: number }) => d.date === todayStr);
           // Combine 2025 and 2026 contributions up to today's date
           const upToToday = [
             ...d5.contributions,
@@ -61,14 +55,14 @@ export function GitHubHeatmap() {
           ];
 
           // Sum the last 365 days for rolling last year contributions
-          const total = upToToday.slice(-365).reduce((sum: number, d: any) => sum + d.count, 0);
+          const total = upToToday.slice(-365).reduce((sum: number, d: { count: number }) => sum + d.count, 0);
           setTotalCount(total);
 
-          // Get last 48 weeks (336 days)
-          const last336 = upToToday.slice(-336);
+          // Get full past year (52 weeks = 364 days)
+          const last364 = upToToday.slice(-364);
           const grid = [];
-          for (let i = 0; i < last336.length; i += 7) {
-            const week = last336.slice(i, i + 7).map((d: any) => d.level);
+          for (let i = 0; i < last364.length; i += 7) {
+            const week = last364.slice(i, i + 7).map((d: { level: number }) => d.level);
             if (week.length === 7) {
               grid.push(week);
             }
@@ -80,18 +74,19 @@ export function GitHubHeatmap() {
           // Calculate dynamic month labels aligned with week indices
           const labels: { label: string; index: number }[] = [];
           let lastMonth = "";
-          for (let w = 0; w < 48; w++) {
+          let lastLabelIdx = -4;
+          for (let w = 0; w < grid.length; w++) {
             const dayIdx = w * 7;
-            if (dayIdx < last336.length) {
-              const day = last336[dayIdx];
+            if (dayIdx < last364.length) {
+              const day = last364[dayIdx];
               const dateParts = day.date.split("-");
               if (dateParts.length === 3) {
                 const monthNum = parseInt(dateParts[1], 10);
-                const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-                const monthStr = monthNames[monthNum - 1];
-                if (monthStr !== lastMonth) {
+                const monthStr = MONTH_NAMES[monthNum - 1];
+                if (monthStr !== lastMonth && w - lastLabelIdx >= 3) {
                   labels.push({ label: monthStr, index: w });
                   lastMonth = monthStr;
+                  lastLabelIdx = w;
                 }
               }
             }
@@ -104,6 +99,8 @@ export function GitHubHeatmap() {
       .catch((err) => console.error("Error fetching GitHub contributions:", err));
   }, []);
 
+  const weekCount = gridData.length || 52;
+
   return (
     <section className={styles.heatmapSection} id="github">
       <div className="container">
@@ -112,35 +109,35 @@ export function GitHubHeatmap() {
         </h2>
 
         <div className={styles.heatmapContainer}>
-          {/* Scrollable Container just for the Grid and Month Header */}
-          <div className={styles.scrollContainer}>
-            <div className={styles.scrollInner}>
-              {/* Months header */}
-              <div className={styles.monthsRow}>
-                {monthLabels.map((m, idx) => (
-                  <span
-                    key={`${m.label}-${idx}`}
-                    className={styles.monthLabel}
-                    style={{ left: `${m.index * 13}px` }}
-                  >
-                    {m.label}
-                  </span>
-                ))}
-              </div>
+          <div className={styles.gridArea}>
+            {/* Months header */}
+            <div className={styles.monthsRow}>
+              {monthLabels.map((m, idx) => (
+                <span
+                  key={`${m.label}-${idx}`}
+                  className={styles.monthLabel}
+                  style={{ left: `${(m.index / weekCount) * 100}%` }}
+                >
+                  {m.label}
+                </span>
+              ))}
+            </div>
 
-              {/* Contribution Cells Grid */}
-              <div className={styles.gridWrapper}>
-                {gridData.map((week, wIdx) => (
-                  <div key={wIdx} className={styles.weekCol}>
-                    {week.map((lvl, dIdx) => (
-                      <div
-                        key={dIdx}
-                        className={`${styles.cell} ${styles[`level${lvl}`]}`}
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
+            {/* Contribution Cells Grid - fits full year with no horizontal scroll */}
+            <div
+              className={styles.gridWrapper}
+              style={{ gridTemplateColumns: `repeat(${weekCount}, minmax(0, 1fr))` }}
+            >
+              {gridData.map((week, wIdx) => (
+                <div key={wIdx} className={styles.weekCol}>
+                  {week.map((lvl, dIdx) => (
+                    <div
+                      key={dIdx}
+                      className={`${styles.cell} ${styles[`level${lvl}`]}`}
+                    />
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
 

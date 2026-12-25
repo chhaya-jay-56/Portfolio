@@ -60,9 +60,38 @@ export function Hero() {
 
         {/* Bio Narrative */}
         <div className={styles.bioText}>
-          {profile.bio.map((para, idx) => (
-            <p key={idx}>{para}</p>
-          ))}
+          <p>
+            I&apos;m a <strong>systems architect</strong> obsessed with building
+            production-grade infrastructure and scaling AI workloads.
+          </p>
+          <p>
+            From designing early networking utilities to orchestrating complex
+            MLOps pipelines my approach always centers on{" "}
+            <strong>rigorous system architecture</strong> before writing a single
+            line of code.
+          </p>
+          <p>
+            My technical focus lies at the intersection of backend engineering
+            and GPU infrastructure. I specialize in building custom containerized
+            environments for heavy machine learning models, optimizing VRAM
+            thresholds, and configuring automated,{" "}
+            <strong>serverless GPU deployments</strong> with advanced caching
+            strategies on platforms like Modal.
+          </p>
+          <p>
+            Currently building{" "}
+            <a
+              href="https://trytarang.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.bioLink}
+            >
+              Tarang
+            </a>
+            , a full-stack AI studio that handles voice cloning at scale using
+            distributed workers, async queues, and highly optimized inference
+            infrastructure.
+          </p>
         </div>
       </div>
     </section>

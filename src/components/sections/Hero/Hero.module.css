@@ -147,6 +147,19 @@
   font-weight: 500;
 }
 
+.bioLink {
+  color: var(--text-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border-active);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-smooth);
+}
+
+.bioLink:hover {
+  text-decoration-color: var(--text-primary);
+}
+
 @media (max-width: 640px) {
   .headerRow {
     flex-direction: column;

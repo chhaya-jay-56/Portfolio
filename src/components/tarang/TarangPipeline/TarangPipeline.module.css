@@ -1,0 +1,91 @@
+.section {
+  padding: 3rem 0;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.header {
+  margin-bottom: 1.75rem;
+}
+
+.kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.6vw, 2.45rem);
+  color: var(--text-primary);
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.lead {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.9rem;
+}
+
+.stageCard {
+  text-align: left;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.stageCard:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.stageCardActive {
+  background: var(--bg-tertiary);
+}
+
+.stepNum {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.stageTitle {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.stageDetail {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -24,7 +24,7 @@ const FOCUS_AREAS = [
   {
     icon: Network,
     title: "System Design",
-    desc: "First-principles architecture — database modeling, caching strategies, and state machines.",
+    desc: "First-principles architecture: database modeling, caching strategies, and state machines.",
   },
 ];
 

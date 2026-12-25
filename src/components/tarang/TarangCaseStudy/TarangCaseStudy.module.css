@@ -1,0 +1,8 @@
+.wrapper {
+  padding-bottom: 2rem;
+}
+
+/* Widen the shared frame cleanly on the /tarang case study route */
+:global(.pageFrame):has(.wrapper) {
+  max-width: 1120px;
+}
